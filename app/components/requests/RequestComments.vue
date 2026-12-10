@@ -62,14 +62,14 @@ function addComment() {
   padding: var(--space-3);
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+border-radius: 4px;
   color: var(--text-primary);
   font-size: 14px;
   resize: vertical;
   min-height: 60px;
 }
 .comment-input::placeholder { color: var(--text-muted); }
-.comment-input:focus { border-color: var(--accent-purple); outline: 1px solid var(--accent-purple); }
+.comment-input:focus { border-color: var(--border-focus); outline: 1px solid var(--border-focus); }
 .comment-actions { display: flex; justify-content: flex-start; }
 .comment-list {
   display: flex;

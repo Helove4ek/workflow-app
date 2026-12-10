@@ -18,7 +18,7 @@ const { isAuthenticated } = useAuth()
         <AppButton v-if="isAuthenticated" variant="secondary" size="sm" @click="navigateTo('/dashboard')">
           Перейти в приложение
         </AppButton>
-        <AppButton v-else variant="ghost" size="sm" @click="navigateTo('/login')">Войти</AppButton>
+        <AppButton v-else variant="secondary" size="sm" @click="navigateTo('/login')">Войти</AppButton>
       </div>
     </header>
     <main class="pub-main">

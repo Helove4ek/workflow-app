@@ -145,16 +145,16 @@ onBeforeUnmount(() => document.removeEventListener('click', onClickOutside))
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  padding: 9px 12px;
+padding: 11px 12px;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  border-radius: 4px;
   color: var(--text-primary);
   text-align: left;
   font-size: 14px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.filter-trigger:hover { border-color: var(--accent-purple); }
+.filter-trigger:hover { border-color: var(--border-focus); }
 .filter-trigger:focus-visible {
   outline: 2px solid var(--accent-purple);
   outline-offset: 1px;
@@ -199,3 +199,4 @@ onBeforeUnmount(() => document.removeEventListener('click', onClickOutside))
 .dropdown-enter-active, .dropdown-leave-active { transition: opacity 0.12s ease, transform 0.12s ease; }
 .dropdown-enter-from, .dropdown-leave-to { opacity: 0; transform: translateY(-4px); }
 </style>
+

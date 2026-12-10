@@ -1,4 +1,6 @@
 ﻿<script setup lang="ts">
+import heroArt from '~/assets/hero-octagon.png'
+
 definePageMeta({ layout: 'public' })
 useSeoMeta({
   title: 'WorkFlow — поддержка, в которой ничего не теряется',
@@ -21,10 +23,7 @@ useSeoMeta({
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
-          <div class="octagon-ring">
-            <div class="octagon octagon-top"></div>
-            <div class="octagon octagon-bottom"></div>
-          </div>
+          <img :src="heroArt" alt="" class="hero-art" width="460" height="460" />
         </div>
       </div>
     </section>
@@ -65,6 +64,9 @@ useSeoMeta({
   display: flex;
   flex-direction: column;
   flex: 1;
+  /* фон: radial-градиент из макета */
+  background:
+    radial-gradient(circle at 54% 50%, #201d47 0%, #17153a 100%);
 }
 .hero {
   padding-top: var(--space-7);
@@ -80,39 +82,32 @@ useSeoMeta({
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--text-secondary);
+  color: #c8c3de;
   margin-bottom: var(--space-4);
 }
 .hero-title {
   font-size: clamp(34px, 6vw, 52px);
   font-weight: 700;
-  color: var(--text-white);
+  color: #ffffff;
   line-height: 1.08;
   margin-bottom: var(--space-4);
 }
 .hero-subtitle {
-  font-size: 14px;
-  color: var(--text-secondary);
-  max-width: 460px;
+  font-size: 16px;
+  color: #c8c3de;
+  max-width: 500px;
   line-height: 1.6;
   margin-bottom: var(--space-6);
 }
 .hero-visual {
   display: none;
   justify-content: center;
+  align-items: center;
 }
-.octagon-ring { position: relative; width: 240px; height: 240px; }
-.octagon { position: absolute; width: 160px; height: 160px; left: 40px; }
-.octagon-top {
-  top: 20px;
-  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
-  background: linear-gradient(135deg, #79cee8, #5b8def);
-}
-.octagon-bottom {
-  top: 60px;
-  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
-  background: linear-gradient(135deg, #7b61ff, #e14ed2);
-  opacity: 0.85;
+.hero-art {
+  width: min(100%, 460px);
+  height: auto;
+  max-width: 460px;
 }
 .steps {
   display: grid;
@@ -121,7 +116,7 @@ useSeoMeta({
   padding-bottom: var(--space-6);
 }
 .step-card {
-  background: var(--surface);
+  background: #23204d;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-5);
@@ -131,7 +126,7 @@ useSeoMeta({
 }
 .step-num {
   margin-right: 8px;
-  color: var(--text-muted);
+  color: #8e8ba4;
 }
 .features {
   padding-bottom: var(--space-7);
@@ -147,7 +142,7 @@ useSeoMeta({
   gap: var(--space-3);
 }
 .feature-card {
-  background: var(--surface);
+  background: #23204d;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: var(--space-5);
@@ -160,7 +155,7 @@ useSeoMeta({
 }
 .feature-text {
   font-size: 14px;
-  color: var(--text-secondary);
+  color: #c8c3de;
 }
 .home-footer {
   display: flex;
@@ -169,6 +164,7 @@ useSeoMeta({
   padding-top: var(--space-4);
   padding-bottom: var(--space-4);
   border-top: 1px solid var(--border);
+  background: #1b1a2e;
   color: var(--text-secondary);
   font-size: 12px;
 }

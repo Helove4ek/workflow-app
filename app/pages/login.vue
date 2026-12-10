@@ -72,12 +72,12 @@ async function submit() {
   padding: 11px 12px;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  border-radius: 4px;
   color: var(--text-primary);
   font-size: 14px;
 }
 .field-input::placeholder { color: var(--text-muted); }
-.field-input:focus { border-color: var(--accent-purple); outline: 1px solid var(--accent-purple); }
+.field-input:focus { border-color: var(--border-focus); outline: 1px solid var(--border-focus); }
 .login-error { color: var(--danger); font-size: 13px; }
 .login-hint { font-size: 12px; color: var(--text-secondary); text-align: center; }
 .link { color: var(--accent-blue); }

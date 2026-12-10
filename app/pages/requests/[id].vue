@@ -225,7 +225,7 @@ function saveAssign() {
   padding: 11px 12px;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  border-radius: 4px;
   color: var(--text-primary);
   font-size: 14px;
 }

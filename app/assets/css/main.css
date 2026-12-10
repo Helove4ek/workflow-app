@@ -3,12 +3,17 @@
   --surface: #23204d;
   --surface-alt: #24214d;
   --primary: #2f2a6a;
+  --primary-grad-from: #635bff;
+  --primary-grad-to: #c548ab;
   --primary-hover: #35309a;
   --avatar: #302b69;
   --badge: #353060;
   --badge-alt: #203f57;
   --border: #3a3466;
-  --border-strong: #45407a;
+  --border-strong: #413e74;
+  --border-focus: #635bff;
+  --border-hover: #7066b2;
+  --border-disabled: #383661;
 
   --text-primary: #e8e7ec;
   --text-secondary: #b9b3d4;
@@ -23,7 +28,7 @@
   --prio-critical: #ff91ae;
   --danger: #ff80a3;
 
-  --radius-sm: 6px;
+  --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-pill: 999px;

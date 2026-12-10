@@ -122,12 +122,12 @@ async function handleLogout() {
   padding: 11px 12px;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+  border-radius: 4px;
   color: var(--text-primary);
   font-size: 14px;
 }
 .field-input:disabled { color: var(--text-secondary); opacity: 0.9; }
-.field-input:focus { border-color: var(--accent-purple); outline: 1px solid var(--accent-purple); }
+.field-input:focus { border-color: var(--border-focus); outline: 1px solid var(--border-focus); }
 .role-note { color: var(--text-secondary); font-size: 14px; }
 .save-btn { align-self: flex-start; }
 .card-title { font-size: 20px; font-weight: 600; color: var(--text-white); margin-bottom: var(--space-4); }
