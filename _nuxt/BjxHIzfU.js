@@ -1,0 +1,1 @@
+import{c as e,s as t}from"#entry";import{t as n}from"./B_HRJGPo.js";var r=t(t=>{let{isAuthenticated:r}=n();if(!r.value)return e(`/login`)});export{r as default};
