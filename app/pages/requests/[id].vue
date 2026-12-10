@@ -13,11 +13,9 @@ const request = computed(() => store.getById(String(route.params.id)))
 const notFound = computed(() => store.requests.value.length > 0 && !request.value)
 
 const assignModalOpen = ref(false)
-const selectedAssignee = ref('brunhilde')
+const selectedAssignee = ref('none')
 
 const assigneeOptions = [
-  { value: 'brunhilde', label: 'Брунгильда Брунгильдовна' },
-  { value: 'oleg', label: 'Олег Смирнов' },
   { value: 'none', label: 'Не назначен' }
 ]
 
@@ -30,10 +28,14 @@ function openAssign() {
   assignModalOpen.value = true
 }
 
+function assigneeNameFor(value: string): string {
+  return assigneeOptions.find((o) => o.value === value)?.label ?? 'Не назначен'
+}
+
 function saveAssign() {
   if (!request.value) return
   const opt = assigneeOptions.find((o) => o.value === selectedAssignee.value)
-  request.value.assignee = selectedAssignee.value as 'none' | 'brunhilde' | 'oleg'
+  request.value.assignee = selectedAssignee.value as 'none'
   request.value.assigneeName = opt?.label ?? 'Не назначен'
   assignModalOpen.value = false
 }
@@ -90,11 +92,19 @@ function saveAssign() {
               </div>
               <div class="param">
                 <dt>Исполнитель</dt>
-                <dd class="param-value">{{ request.assigneeName }} ▾</dd>
+                <dd class="param-value">
+                  <select v-model="request.assignee" class="param-select" @change="assigneeName = (assigneeNameFor(request.assignee))">
+                    <option v-for="o in assigneeOptions" :key="o.value" :value="o.value">{{ o.label }}</option>
+                  </select>
+                </dd>
               </div>
               <div class="param">
                 <dt>Приоритет</dt>
-                <dd class="param-value">{{ priorityLabels[request.priority] }} ▾</dd>
+                <dd class="param-value">
+                  <select v-model="request.priority" class="param-select">
+                    <option v-for="s in priorityOptions" :key="s.value" :value="s.value">{{ s.label }}</option>
+                  </select>
+                </dd>
               </div>
               <div class="param">
                 <dt>Срок решения</dt>
@@ -208,8 +218,20 @@ function saveAssign() {
 }
 .param:last-child { border-bottom: none; }
 .param dt { color: var(--text-secondary); font-size: 12px; }
-.param dd { margin: 0; color: var(--text-primary); font-weight: 500; }
-.param-value { color: var(--text-secondary) !important; font-weight: 400 !important; }
+.param dd { margin: 0; }
+.param-select {
+  padding: 7px 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  min-width: 130px;
+}
+.param-select:hover { border-color: var(--border-hover); }
+.param-select:focus { border-color: var(--border-focus); outline: 1px solid var(--border-focus); }
 .assign-btn { margin-top: var(--space-4); }
 .form-group {
   display: flex;
