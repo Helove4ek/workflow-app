@@ -58,7 +58,7 @@ function trapFocus(e: KeyboardEvent) {
 
 function onOpen() {
   lastFocused.value = document.activeElement as HTMLElement
-  // Ñ„Ð¾ÐºÑƒÑ Ð½Ð° Ð´Ð¸Ð°Ð»Ð¾Ð³ Ð¿Ñ€Ð¸ Ð¾Ñ‚ÐºÑ€Ñ‹Ñ‚Ð¸Ð¸
+  // фокус на диалог при открытии
   requestAnimationFrame(() => {
     dialogRef.value?.focus()
   })
@@ -102,7 +102,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onWindowKeydown))
         >
           <header class="modal-header">
             <h3 class="modal-title">{{ title }}</h3>
-            <button type="button" class="modal-close" aria-label="Ð—Ð°ÐºÑ€Ñ‹Ñ‚ÑŒ Ð¾ÐºÐ½Ð¾" @click="close">Ã—</button>
+            <button type="button" class="modal-close" aria-label="Закрыть окно" @click="close">×</button>
           </header>
           <div class="modal-body">
             <slot />

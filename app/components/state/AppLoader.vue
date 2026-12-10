@@ -1,7 +1,7 @@
 ﻿<script setup lang="ts">
 withDefaults(defineProps<{
   label?: string
-}>(), { label: 'Ð—Ð°Ð³Ñ€ÑƒÐ·ÐºÐ°â€¦' })
+}>(), { label: 'Загрузка…' })
 </script>
 
 <template>

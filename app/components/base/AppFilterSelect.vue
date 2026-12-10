@@ -104,9 +104,9 @@ onBeforeUnmount(() => document.removeEventListener('click', onClickOutside))
       @keydown="onKeydown"
     >
       <span class="filter-value" :class="{ placeholder: !selectedLabel || selectedLabel === placeholder }">
-        {{ selectedLabel || placeholder || 'Ð’ÑÐµ' }}
+{{ selectedLabel || placeholder || 'Все' }}
       </span>
-      <span class="filter-chevron" aria-hidden="true">â–¾</span>
+      <span class="filter-chevron" aria-hidden="true">▾</span>
     </button>
     <Transition name="dropdown">
       <ul v-if="open" ref="listRef" class="filter-menu" role="listbox" :aria-label="label" @keydown="onKeydown">

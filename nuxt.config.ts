@@ -13,7 +13,9 @@ export default defineNuxtConfig({
     },
     // GitHub Pages размещает приложение в подкаталоге <user>.github.io/<repo>/
     // baseURL задаётся явно; при локальной разработке остаётся '/'
-    baseURL: process.env.NUXT_APP_BASE_URL || '/'
+    baseURL: process.env.NUXT_APP_BASE_URL || '/',
+    // Уникальный каталог сборки: обходит кэш 404 GitHub Pages на старом _nuxt/
+    buildAssetsDir: '/_wf/'
   },
   css: ['~/assets/css/main.css'],
   components: [

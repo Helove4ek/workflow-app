@@ -13,22 +13,22 @@ const priorityOptions = priorityOptionList
 </script>
 
 <template>
-  <div class="filters" role="search" aria-label="Ð¤Ð¸Ð»ÑŒÑ‚Ñ€Ñ‹ Ð·Ð°ÑÐ²Ð¾Ðº">
+  <div class="filters" role="search" aria-label="Фильтры заявок">
     <div class="field">
-      <label class="label" for="search-all">ÐŸÐ¾Ð¸ÑÐº</label>
-      <input id="search-all" v-model="filters.search" type="search" class="input" placeholder="ÐÐ¾Ð¼ÐµÑ€ Ð¸Ð»Ð¸ Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ðµ Ð·Ð°ÑÐ²ÐºÐ¸" />
+      <label class="label" for="search-all">Поиск</label>
+      <input id="search-all" v-model="filters.search" type="search" class="input" placeholder="Номер или название заявки" />
     </div>
     <div class="field">
-      <AppFilterSelect id="f-status" v-model="filters.status" label="Ð¡Ñ‚Ð°Ñ‚ÑƒÑ" :options="statusOptions" placeholder="Ð’ÑÐµ ÑÑ‚Ð°Ñ‚ÑƒÑÑ‹" />
+      <AppFilterSelect id="f-status" v-model="filters.status" label="Статус" :options="statusOptions" placeholder="Все статусы" />
     </div>
     <div class="field">
-      <AppFilterSelect id="f-priority" v-model="filters.priority" label="ÐŸÑ€Ð¸Ð¾Ñ€Ð¸Ñ‚ÐµÑ‚" :options="priorityOptions" placeholder="Ð’ÑÐµ Ð¿Ñ€Ð¸Ð¾Ñ€Ð¸Ñ‚ÐµÑ‚Ñ‹" />
+      <AppFilterSelect id="f-priority" v-model="filters.priority" label="Приоритет" :options="priorityOptions" placeholder="Все приоритеты" />
     </div>
     <div class="field">
-      <AppFilterSelect id="f-assignment" v-model="filters.assignment" label="ÐÐ°Ð·Ð½Ð°Ñ‡ÐµÐ½Ð¸Ðµ" :options="assignmentOptions" placeholder="Ð’ÑÐµ Ð·Ð°ÑÐ²ÐºÐ¸" />
+      <AppFilterSelect id="f-assignment" v-model="filters.assignment" label="Назначение" :options="assignmentOptions" placeholder="Все заявки" />
     </div>
     <div class="field">
-      <AppFilterSelect id="f-sort" v-model="filters.sort" label="Ð¡Ð¾Ñ€Ñ‚Ð¸Ñ€Ð¾Ð²ÐºÐ°" :options="sortOptions" placeholder="Ð¡Ð½Ð°Ñ‡Ð°Ð»Ð° Ð½Ð¾Ð²Ñ‹Ðµ" />
+      <AppFilterSelect id="f-sort" v-model="filters.sort" label="Сортировка" :options="sortOptions" placeholder="Сначала новые" />
     </div>
   </div>
 </template>
@@ -60,7 +60,7 @@ const priorityOptions = priorityOptionList
   transition: border-color 0.15s ease;
 }
 .input::placeholder { color: var(--text-muted); }
-.input:hover { border-color: var(--border-focus); }
+.input:hover { border-color: var(--border-hover); }
 .input:focus { border-color: var(--border-focus); outline: 1px solid var(--border-focus); }
 
 

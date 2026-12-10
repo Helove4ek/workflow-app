@@ -6,16 +6,16 @@ const props = defineProps<{
 
 const emit = defineEmits<{ (e: 'retry'): void }>()
 
-const retryLabel = computed(() => props.title ?? 'ÐÐµ ÑƒÐ´Ð°Ð»Ð¾ÑÑŒ Ð·Ð°Ð³Ñ€ÑƒÐ·Ð¸Ñ‚ÑŒ Ð´Ð°Ð½Ð½Ñ‹Ðµ')
-const errorMessage = computed(() => props.message ?? 'Ð§Ñ‚Ð¾-Ñ‚Ð¾ Ð¿Ð¾ÑˆÐ»Ð¾ Ð½Ðµ Ñ‚Ð°Ðº. ÐŸÐ¾Ð¿Ñ€Ð¾Ð±ÑƒÐ¹Ñ‚Ðµ Ð¿Ð¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚ÑŒ Ð·Ð°Ð¿Ñ€Ð¾Ñ.')
+const retryLabel = computed(() => props.title ?? 'Не удалось загрузить данные')
+const errorMessage = computed(() => props.message ?? 'Что-то пошло не так. Попробуйте повторить запрос.')
 </script>
 
 <template>
   <div class="error-state" role="alert">
-    <div class="error-icon" aria-hidden="true">âš ï¸</div>
+    <div class="error-icon" aria-hidden="true">⚠️</div>
     <h3 class="error-title">{{ retryLabel }}</h3>
     <p class="error-message">{{ errorMessage }}</p>
-    <AppButton variant="primary" @click="emit('retry')">ÐŸÐ¾Ð²Ñ‚Ð¾Ñ€Ð¸Ñ‚ÑŒ</AppButton>
+    <AppButton variant="primary" @click="emit('retry')">Повторить</AppButton>
   </div>
 </template>
 
