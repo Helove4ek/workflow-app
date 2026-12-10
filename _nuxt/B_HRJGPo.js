@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{r as e,t}from"./DZhuEPOb.js";function n(){let n=e(`wf-auth`,()=>!1);function r(){n.value=!0}function i(){n.value=!1}return{isAuthenticated:n,user:t,login:r,logout:i}}export{n as t};
