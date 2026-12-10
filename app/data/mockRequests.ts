@@ -148,7 +148,7 @@ export const mockRequests: TicketRequest[] = [
 export const currentUser = {
   name: 'Анна Кузнецова',
   initials: 'АК',
-  email: '0000@mail.demo',
+  email: '00000@mail.ru',
   role: 'Оператор',
   avatarColor: '#302b69'
 }

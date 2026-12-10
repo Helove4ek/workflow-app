@@ -62,10 +62,10 @@ function onKeydown(e: KeyboardEvent, index: number) {
                 <path d="M13.7 21a2 2 0 0 1-3.4 0" />
               </svg>
             </button>
-            <div class="user-chip">
+            <NuxtLink to="/profile" class="user-chip" aria-label="Профиль">
               <AppAvatar :name="user.initials" :color="user.avatarColor" size="sm" />
               <span class="user-role">{{ user.role }}</span>
-            </div>
+            </NuxtLink>
           </template>
           <AppButton v-else variant="secondary" size="sm" @click="navigateTo('/login')">Войти</AppButton>
         </div>

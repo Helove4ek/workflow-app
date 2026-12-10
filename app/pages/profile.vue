@@ -49,7 +49,7 @@ async function handleLogout() {
               <input id="email" :value="user.email" class="field-input" disabled />
             </div>
             <p class="role-note">Роль: оператор</p>
-            <AppButton variant="primary" size="md" class="save-btn" @click="openEdit">Сохранить изменения</AppButton>
+            <AppButton variant="primary" size="md" class="save-btn" @click="openEdit">Сделать активным</AppButton>
           </div>
         </div>
       </section>
