@@ -15,7 +15,7 @@ export type RequestCategory =
   | 'Сеть и связь'
   | 'Другое'
 
-export type RequestAssigneeType = 'none'
+export type RequestAssigneeType = 'none' | 'tolya' | 'oleg'
 
 export interface RequestComment {
   id: string
@@ -88,7 +88,9 @@ export type ClientKey = keyof typeof clientLabels
 // Назначение (фильтр)
 export const assignmentLabels = {
   all: 'Все заявки',
-  none: 'Без исполнителя'
+  none: 'Без исполнителя',
+  tolya: 'Толя Крылов',
+  oleg: 'Олег Сорокин'
 } as const
 
 export type AssignmentKey = keyof typeof assignmentLabels

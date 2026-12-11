@@ -32,6 +32,8 @@ export function filterRequests(requests: TicketRequest[], filters: RequestFilter
     if (filters.priority !== 'all' && r.priority !== filters.priority) return false
     if (filters.client !== 'all' && r.client !== filters.client) return false
     if (filters.assignment === 'none' && r.assignee !== 'none') return false
+    if (filters.assignment === 'tolya' && r.assignee !== 'tolya') return false
+    if (filters.assignment === 'oleg' && r.assignee !== 'oleg') return false
     if (filters.search.trim()) {
       const q = filters.search.trim().toLowerCase()
       const hay = `${r.number} ${r.title} ${r.client} ${r.category}`.toLowerCase()

@@ -17,7 +17,9 @@ const assignModalOpen = ref(false)
 const selectedAssignee = ref('none')
 
 const assigneeOptions = [
-  { value: 'none', label: 'Не назначен' }
+  { value: 'none', label: 'Не назначен' },
+  { value: 'tolya', label: 'Толя Крылов' },
+  { value: 'oleg', label: 'Олег Сорокин' }
 ]
 
 const statusOptions = (Object.keys(statusLabels) as RequestStatus[]).map((k) => ({ value: k, label: statusLabels[k] }))
@@ -36,7 +38,7 @@ function assigneeNameFor(value: string): string {
 function saveAssign() {
   if (!request.value) return
   const opt = assigneeOptions.find((o) => o.value === selectedAssignee.value)
-  request.value.assignee = selectedAssignee.value as 'none'
+  request.value.assignee = selectedAssignee.value as 'none' | 'tolya' | 'oleg'
   request.value.assigneeName = opt?.label ?? 'Не назначен'
   assignModalOpen.value = false
 }
