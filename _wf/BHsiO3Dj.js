@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{i as e,t}from"./C_kfW98K.js";function n(){let n=e(`wf-auth`,()=>!1);function r(){n.value=!0}function i(){n.value=!1}return{isAuthenticated:n,user:t,login:r,logout:i}}export{n as t};
