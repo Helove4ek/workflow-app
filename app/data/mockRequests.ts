@@ -13,8 +13,8 @@ export const mockRequests: TicketRequest[] = [
     ],
     timeline: [
       { id: 't1', time: '09:14', text: 'Мария создала заявку' },
-      { id: 't2', time: '09:25', text: 'Оператор назначил Брунгильду Брунгильдовну' },
-      { id: 't3', time: '10:00', text: 'Брунгильда начала работу' }
+      { id: 't2', time: '09:25', text: 'Оператор назначил исполнителя' },
+      { id: 't3', time: '10:00', text: 'Оператор начал работу' }
     ]
   },
   {
@@ -28,7 +28,7 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1040', number: '#1040', title: 'Подключить нового сотрудника', status: 'assigned', priority: 'normal',
-    client: 'АО «Вектор»', assignee: 'brunhilde', assigneeName: 'Брунгильда Б.',
+    client: 'АО «Вектор»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '5 октября, 08:15', category: 'Доступ и учётные записи',
     description: 'Нужно создать учётную запись и выдать доступы новому сотруднику отдела продаж.',
     dueLabel: 'Завтра, 10:00', commentsCount: 0,
@@ -37,16 +37,16 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1039', number: '#1039', title: 'Обновить сертификат', status: 'waiting', priority: 'high',
-    client: 'ООО «Пульс»', assignee: 'brunhilde', assigneeName: 'Брунгильда Б.',
+    client: 'ООО «Пульс»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '4 октября, 16:30', category: 'Сеть и связь',
     description: 'Истекает сертификат безопасности на корпоративном сервере, требуется обновление.',
     dueLabel: 'Сегодня, 15:00', commentsCount: 1,
-    comments: [{ id: 'c1', author: 'Олег С.', time: '16:45', text: 'Ждём подтверждение от удостоверяющего центра.' }],
+    comments: [{ id: 'c1', author: 'Оператор', time: '16:45', text: 'Ждём подтверждение от удостоверяющего центра.' }],
     timeline: [{ id: 't1', time: '16:30', text: 'Оператор создал заявку' }]
   },
   {
     id: 'r1038', number: '#1038', title: 'Настроить резервное копирование', status: 'in_progress', priority: 'normal',
-    client: 'ООО «Сфера»', assignee: 'oleg', assigneeName: 'Олег С.',
+    client: 'ООО «Сфера»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '4 октября, 14:00', category: 'Оборудование',
     description: 'Не выполняется автоматическое резервное копирование на сервере баз данных.',
     dueLabel: 'Сегодня, 18:00', commentsCount: 0,
@@ -55,7 +55,7 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1037', number: '#1037', title: 'Сбой печати документов', status: 'solved', priority: 'low',
-    client: 'ООО «Пульс»', assignee: 'brunhilde', assigneeName: 'Брунгильда Б.',
+    client: 'ООО «Пульс»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '4 октября, 11:20', category: 'Оборудование',
     description: 'Принтер в бухгалтерии не печатает документы, драйвер не определяется.',
     dueLabel: 'Вчера, 17:00', commentsCount: 0,
@@ -73,7 +73,7 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1035', number: '#1035', title: 'Ошибка авторизации в кабинете', status: 'assigned', priority: 'high',
-    client: 'ООО «Пульс»', assignee: 'oleg', assigneeName: 'Олег С.',
+    client: 'ООО «Пульс»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '4 октября, 09:30', category: 'Программное обеспечение',
     description: 'Сотрудник не может войти в личный кабинет, ошибка авторизации.',
     dueLabel: 'Сегодня, 14:00', commentsCount: 0,
@@ -82,7 +82,7 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1034', number: '#1034', title: 'Подключить почтовый ящик', status: 'closed', priority: 'low',
-    client: 'ООО «Сфера»', assignee: 'brunhilde', assigneeName: 'Брунгильда Б.',
+    client: 'ООО «Сфера»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '3 октября, 15:10', category: 'Программное обеспечение',
     description: 'Настроить почтовый ящик на мобильном устройстве сотрудника.',
     dueLabel: 'Вчера, 12:00', commentsCount: 0,
@@ -91,16 +91,16 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1033', number: '#1033', title: 'Недоступен файловый сервер', status: 'in_progress', priority: 'critical',
-    client: 'АО «Вектор»', assignee: 'brunhilde', assigneeName: 'Брунгильда Б.',
+    client: 'АО «Вектор»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '3 октября, 13:45', category: 'Сеть и связь',
     description: 'Нет доступа к общему файловому серверу у всего отдела разработки.',
     dueLabel: 'Сегодня, 11:30', commentsCount: 1,
-    comments: [{ id: 'c1', author: 'Брунгильда Б.', time: '14:00', text: 'Проверяем сетевое хранилище.' }],
+    comments: [{ id: 'c1', author: 'Оператор', time: '14:00', text: 'Проверяем сетевое хранилище.' }],
     timeline: [{ id: 't1', time: '13:45', text: 'Оператор создал заявку' }]
   },
   {
     id: 'r1032', number: '#1032', title: 'Изменить контакты компании', status: 'closed', priority: 'low',
-    client: 'ООО «Пульс»', assignee: 'oleg', assigneeName: 'Олег С.',
+    client: 'ООО «Пульс»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '3 октября, 12:00', category: 'Другое',
     description: 'Обновить контактные данные организации в справочнике.',
     dueLabel: 'Вчера, 15:00', commentsCount: 0,
@@ -109,7 +109,7 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1031', number: '#1031', title: 'Проверить интеграцию', status: 'waiting', priority: 'normal',
-    client: 'ООО «Сфера»', assignee: 'brunhilde', assigneeName: 'Брунгильда Б.',
+    client: 'ООО «Сфера»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '3 октября, 10:30', category: 'Программное обеспечение',
     description: 'Не проходит синхронизация между CRM и бухгалтерией, нужна проверка.',
     dueLabel: 'Сегодня, 17:30', commentsCount: 0,
@@ -118,7 +118,7 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1030', number: '#1030', title: 'Замена картриджа', status: 'solved', priority: 'low',
-    client: 'АО «Вектор»', assignee: 'oleg', assigneeName: 'Олег С.',
+    client: 'АО «Вектор»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '2 октября, 16:20', category: 'Оборудование',
     description: 'Требуется замена картриджа в принтере приёмной.',
     dueLabel: 'Позавчера, 18:00', commentsCount: 0,
@@ -127,7 +127,7 @@ export const mockRequests: TicketRequest[] = [
   },
   {
     id: 'r1029', number: '#1029', title: 'Настроить VPN-доступ', status: 'assigned', priority: 'high',
-    client: 'ООО «Пульс»', assignee: 'brunhilde', assigneeName: 'Брунгильда Б.',
+    client: 'ООО «Пульс»', assignee: 'none', assigneeName: 'Не назначен',
     createdAt: '2 октября, 14:40', category: 'Сеть и связь',
     description: 'Настроить защищённое подключение для удалённого сотрудника.',
     dueLabel: 'Сегодня, 16:30', commentsCount: 0,
