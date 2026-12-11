@@ -1,4 +1,5 @@
 ﻿<script setup lang="ts">
+const { nav: $nav } = useNav()
 import { useAuth } from '~/composables/useAuth'
 
 definePageMeta({ middleware: 'auth' })
@@ -24,7 +25,7 @@ function openEdit() {
 
 async function handleLogout() {
   logout()
-  await navigateTo('/login')
+  await $nav('/login')
 }
 </script>
 

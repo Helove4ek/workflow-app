@@ -1,4 +1,5 @@
 ﻿<script setup lang="ts">
+const { nav: $nav } = useNav()
 import heroArt from '~/assets/hero-octagon.png'
 
 definePageMeta({ layout: 'public' })
@@ -19,7 +20,7 @@ useSeoMeta({
             От первого обращения до решения — управляйте заявками, назначайте исполнителей и держите сроки под контролем.
           </p>
           <div class="hero-actions">
-            <AppButton variant="primary" size="md" @click="navigateTo('/login')">Начать работу</AppButton>
+            <AppButton variant="primary" size="md" @click="$nav('/login')">Начать работу</AppButton>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">

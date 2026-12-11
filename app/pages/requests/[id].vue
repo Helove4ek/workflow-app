@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { nav: $nav } = useNav()
 import { useRequestStore } from '~/composables/useRequestStore'
 import { statusLabels, priorityLabels, type RequestStatus, type RequestPriority } from '~/utils/types'
 
@@ -135,7 +136,7 @@ function saveAssign() {
 
     <div v-else-if="notFound" class="notfound">
       <AppEmptyState title="Заявка не найдена" description="Проверьте адрес или вернитесь к заявкам." icon="404">
-        <AppButton variant="secondary" size="sm" @click="navigateTo('/requests')">К списку заявок</AppButton>
+        <AppButton variant="secondary" size="sm" @click="$nav('/requests')">К списку заявок</AppButton>
       </AppEmptyState>
     </div>
   </div>

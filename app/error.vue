@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { nav: $nav } = useNav()
 import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
@@ -14,7 +15,7 @@ const is404 = computed(() => props.error.statusCode === 404)
     <p class="error-text">
       {{ is404 ? 'Проверьте адрес или вернитесь к заявкам.' : 'Сервис временно недоступен. Попробуйте ещё раз.' }}
     </p>
-    <AppButton variant="primary" size="md" @click="navigateTo('/requests')">Вернуться к заявкам</AppButton>
+    <AppButton variant="primary" size="md" @click="$nav('/requests')">Вернуться к заявкам</AppButton>
     <AppButton variant="ghost" size="md" class="retry" @click="clearError({ redirect: '/' })">На главную</AppButton>
   </div>
 </template>

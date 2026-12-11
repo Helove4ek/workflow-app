@@ -4,6 +4,9 @@ export default defineNuxtRouteMiddleware((to) => {
 
   const { isAuthenticated } = useAuth()
   if (!isAuthenticated.value) {
-    return navigateTo('/login')
+    const router = useRouter()
+    if (to.fullPath !== '/login') {
+      return router.push('/login')
+    }
   }
 })

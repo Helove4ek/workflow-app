@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { nav: $nav } = useNav()
 import { useAuth } from '~/composables/useAuth'
 
 const { isAuthenticated } = useAuth()
@@ -15,10 +16,10 @@ const { isAuthenticated } = useAuth()
           <a href="#" class="pub-link">Помощь</a>
           <a href="#" class="pub-link">FAQ</a>
         </nav>
-        <AppButton v-if="isAuthenticated" variant="secondary" size="sm" @click="navigateTo('/dashboard')">
+        <AppButton v-if="isAuthenticated" variant="secondary" size="sm" @click="$nav('/dashboard')">
           Перейти в приложение
         </AppButton>
-        <AppButton v-else variant="secondary" size="sm" @click="navigateTo('/login')">Войти</AppButton>
+        <AppButton v-else variant="secondary" size="sm" @click="$nav('/login')">Войти</AppButton>
       </div>
     </header>
     <main class="pub-main">

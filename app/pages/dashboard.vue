@@ -1,4 +1,5 @@
 ﻿<script setup lang="ts">
+const { nav: $nav } = useNav()
 import { useRequestStore } from '~/composables/useRequestStore'
 import { dashboardMetrics } from '~/data/mockRequests'
 
@@ -32,7 +33,7 @@ const recent = computed(() => [...store.requests.value].slice(0, 6))
 
       <div class="section-head">
         <h2 class="section-title">Последние заявки</h2>
-        <AppButton variant="secondary" size="sm" @click="navigateTo('/requests')">Все заявки</AppButton>
+        <AppButton variant="secondary" size="sm" @click="$nav('/requests')">Все заявки</AppButton>
       </div>
 
       <RequestTable :requests="recent" @open="(id) => navigateTo(`/requests/${id}`)" />

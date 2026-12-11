@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { nav: $nav } = useNav()
 import { useRequestStore } from '~/composables/useRequestStore'
 import { useAuth } from '~/composables/useAuth'
 
@@ -20,7 +21,7 @@ function closeMobile() {
 async function handleLogout() {
   logout()
   closeMobile()
-  await navigateTo('/login')
+  await $nav('/login')
 }
 
 function onKeydown(e: KeyboardEvent, index: number) {
@@ -67,7 +68,7 @@ function onKeydown(e: KeyboardEvent, index: number) {
               <span class="user-role">{{ user.role }}</span>
             </NuxtLink>
           </template>
-          <AppButton v-else variant="secondary" size="sm" @click="navigateTo('/login')">Войти</AppButton>
+          <AppButton v-else variant="secondary" size="sm" @click="$nav('/login')">Войти</AppButton>
         </div>
       </div>
     </header>

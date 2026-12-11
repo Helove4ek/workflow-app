@@ -15,8 +15,9 @@ async function submit() {
     error.value = 'Заполните почту и пароль'
     return
   }
-  login()
-  await navigateTo('/dashboard')
+login()
+  const router = useRouter()
+  await router.push('/dashboard')
 }
 </script>
 
