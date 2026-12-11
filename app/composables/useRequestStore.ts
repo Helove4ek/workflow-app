@@ -35,5 +35,28 @@ export function useRequestStore() {
     return requests.value.find((r) => r.id === id)
   }
 
-  return { requests, state, error, loading, loadRequests, reload, getById }
+  function createRequest(data: { title: string, client: string, category: string, description: string, priority: TicketRequest['priority'] }): TicketRequest {
+    const maxNum = requests.value.reduce((m, r) => Math.max(m, parseInt(r.number.replace('#', ''), 10) || 0), 0)
+    const req: TicketRequest = {
+      id: `r${maxNum + 1}`,
+      number: `#${maxNum + 1}`,
+      title: data.title,
+      status: 'new',
+      priority: data.priority,
+      client: data.client,
+      assignee: 'none',
+      assigneeName: 'Не назначен',
+      createdAt: 'Сегодня',
+      category: data.category,
+      description: data.description,
+      dueLabel: 'Сегодня, 18:00',
+      commentsCount: 0,
+      comments: [],
+      timeline: []
+    }
+    requests.value = [req, ...requests.value]
+    return req
+  }
+
+  return { requests, state, error, loading, loadRequests, reload, getById, createRequest }
 }
