@@ -1,1 +1,0 @@
-import{c as e,d as t}from"#entry";import{t as n}from"./CfJ63BFL.js";var r=e(e=>{let{isAuthenticated:r}=n();if(!r.value){let n=t();if(e.fullPath!==`/login`)return n.push(`/login`)}});export{r as default};
