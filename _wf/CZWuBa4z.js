@@ -1,2 +1,0 @@
-//# allFunctionsCalledOnLoad
-import{K as e,M as t,R as n,S as r,a as i,i as a,k as o,n as s}from"#entry";var c=Object.assign(s(o({__name:`AppLogo`,props:{size:{}},setup(o){return(s,c)=>(t(),i(a,{to:`/`,class:e([`logo`,`logo-${o.size??`md`}`]),"aria-label":`Перейти на главную`},{default:n(()=>[...c[0]||=[r(`span`,{class:`logo-text`},`WorkFlow`,-1)]]),_:1},8,[`class`]))}}),[[`__scopeId`,`data-v-0fe60bd4`]]),{__name:`AppLogo`});export{c as t};

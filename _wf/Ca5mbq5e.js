@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{D as e,J as t,P as n,X as r,Y as i,j as a,r as o}from"#entry";var s=[`aria-label`,`title`],c=Object.assign(o(a({__name:`AppAvatar`,props:{name:{},color:{default:`#302b69`},size:{default:`md`}},setup(a){return(o,c)=>(n(),e(`span`,{class:t([`avatar`,`avatar-${a.size}`]),style:i({backgroundColor:a.color}),"aria-label":a.name,role:`img`,title:a.name},r(a.name),15,s))}}),[[`__scopeId`,`data-v-f66d9647`]]),{__name:`AppAvatar`});export{c as t};
